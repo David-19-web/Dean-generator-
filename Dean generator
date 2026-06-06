@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text-to-Video Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen p-4 md:p-8">
+    <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md p-6">
+        <h1 class="text-2xl font-bold text-gray-800 mb-2">Text-to-Video Generator</h1>
+        <p class="text-gray-600 mb-6">Enter your prompt below to prepare your video generation request.</p>
+        
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Video Prompt</label>
+                <textarea id="prompt" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" placeholder="Describe the scene you want to generate..."></textarea>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Duration (seconds)</label>
+                    <input type="number" id="duration" value="5" class="w-full p-2 border border-gray-300 rounded-lg">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Resolution</label>
+                    <select id="resolution" class="w-full p-2 border border-gray-300 rounded-lg">
+                        <option>1080p</option>
+                        <option>720p</option>
+                        <option>480p</option>
+                    </select>
+                </div>
+            </div>
+
+            <button onclick="generateVideo()" class="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition duration-200">
+                Generate Video
+            </button>
+        </div>
+
+        <div id="status" class="mt-6 hidden p-4 rounded-lg bg-blue-50 text-blue-800 text-center">
+            Processing your request... (Integration pending)
+        </div>
+    </div>
+
+    <script>
+        function generateVideo() {
+            const prompt = document.getElementById('prompt').value;
+            if (!prompt) {
+                alert("Please enter a prompt first.");
+                return;
+            }
+            const status = document.getElementById('status');
+            status.classList.remove('hidden');
+            console.log("Generating video with prompt:", prompt);
+            // API integration logic would go here
+        }
+    </script>
+</body>
+</html>
